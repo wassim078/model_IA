@@ -1,0 +1,47 @@
+bch t5addem lmodele :
+
+
+cd "MedicareIAreIA-AI-model"
+
+
+
+.\.venv312\Scripts\activate
+
+python -m uvicorn src.api:app --reload --host 127.0.0.1 --port 8000
+
+
+
+
+
+
+
+//Preparation of dataset:
+
+cd "MedicareIAreIA-AI-model"
+
+
+python -m src.data_prep --input data/labels/dataset_fresh.csv --output data/processed/clean_dataset.csv
+
+
+
+
+
+
+//Lfara9 bin dataset 9dima w jdida 
+
+//dataset 9bal preparation : 
+MedicareIAreIA-AI-model\data\labels\dataset_fresh.csv
+
+//dataset mb3d preparation : 
+MedicareIAreIA-AI-model\data\labels\clean_dataset.csv
+
+
+
+Your current raw vs clean numbers (already computed)
+Raw rows: 50
+Clean rows: 38
+Raw duplicates: 1
+Clean duplicates: 0
+Empty baby_age_months: raw 1, clean 0
+Empty recommendation_text: raw 2, clean 0
+Non-lowercase label_class: raw 2, clean 0

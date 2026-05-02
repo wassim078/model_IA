@@ -1,0 +1,14 @@
+sample_id,image_file,label_class
+img1,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/Acne/download1.jpg,acne_case
+img2,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/Acne/download2.jpg,acne_case
+img3,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/SkinRash/download1.jpg,skin_rash
+img4,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/SkinRash/download2.jpg,skin_rash
+img5,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/Acne/download4.jpg,acne_case
+img6,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/SkinRash/download3.jpg,skin_rash
+img7,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/MeaslesCase/download.jpg,measles_case
+img8,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/SkinRash/download4.jpg,skin_rash
+img9,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/MeaslesCase/download1.jpg,measles_case
+img10,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/MeaslesCase/download3.jpg,measles_case
+img11,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/MeaslesCase/download2.jpg,measles_case
+img12,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/Acne/download3.jpg,acne_case
+img13,C:\Users\wassi\Desktop\MedicareIAreIA-AI-model\data/raw/images/MeaslesCase/download4.jpg,measles_case

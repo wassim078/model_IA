@@ -1,0 +1,165 @@
+/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --sidebar-w: 256px;
+  --topbar-h: 64px;
+  --font-h: 'Outfit', sans-serif;
+  --font-serif: 'Fraunces', serif;
+  --indigo: #4f46e5;
+  --indigo-dark: #3730a3;
+  --indigo-light: #818cf8;
+  --violet: #7c3aed;
+  --pink: #ec4899;
+  --teal: #0d9488;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --emerald: #10b981;
+  --sky: #0ea5e9;
+  --bg: #f8f7ff;
+  --surface: #ffffff;
+  --text-1: #0f0a2e;
+  --text-2: #6b6b8a;
+  --text-3: #a8a8c0;
+  --border: #ebebf5;
+  --r: 16px;
+  --r-sm: 10px;
+  --r-lg: 22px;
+}
+
+body {
+  font-family: var(--font-h);
+  background: var(--bg);
+  color: var(--text-1);
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+}
+
+app-root {
+  width: 100%;
+}
+
+/* Global Action Button Styles */
+.action-cells {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #718096;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+
+  &:hover {
+    color: #3182ce;
+    border-color: #3182ce;
+    background: #ebf8ff;
+  }
+
+  &.edit:hover {
+    color: #38a169;
+    border-color: #38a169;
+    background: #f0fff4;
+  }
+
+  &.delete:hover {
+    color: #e53e3e;
+    border-color: #e53e3e;
+    background: #fff5f5;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Premium Form Buttons */
+.btn-premium {
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  height: auto;
+  line-height: 1.5;
+
+  &.btn-save {
+    background: #38a169;
+    color: white;
+    box-shadow: 0 4px 12px rgba(56, 161, 105, 0.2);
+    &:hover:not(:disabled) {
+      background: #2f855a;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 15px rgba(56, 161, 105, 0.3);
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  &.btn-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    &:hover {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+  }
+
+  &.btn-add-item {
+    background: white;
+    color: #3182ce;
+    border: 2px dashed #cbd5e0;
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    margin-top: 10px;
+    &:hover {
+      border-color: #3182ce;
+      background: #ebf8ff;
+      color: #2b6cb0;
+    }
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Global Validation Styles */
+.error-msg {
+  color: #e53e3e;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 5px;
+  display: block;
+}

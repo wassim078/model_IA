@@ -1,0 +1,476 @@
+// Variables
+$primary-green: #0e7c66;
+$primary-hover: #0a6955;
+$bg-color: #f7f9fc;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+$input-bg: #f3f4f6;
+$border-color: #e5e7eb;
+
+.register-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px; // Add padding top/bottom for scrolling on small screens
+  background-color: $bg-color;
+  font-family: 'Inter', sans-serif;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  text-align: center;
+}
+
+// Brand / Logo
+.brand-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2rem;
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    color: $primary-green;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.025em;
+  }
+}
+
+// Headings
+.welcome-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 0.5rem 0;
+}
+
+.welcome-subtitle {
+  color: $text-light;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+// Form Styling
+.register-form {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 1rem; // Tighter spacing for register form as it has many fields
+
+  label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.4rem;
+  }
+
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      color: #9ca3af;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      background-color: $input-bg;
+      border-radius: 10px;
+      color: $text-dark;
+      transition: all 0.2s ease;
+      appearance: none; // For the select dropdown
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+
+      &:focus {
+        outline: none;
+        background-color: white;
+        border-color: $primary-green;
+        box-shadow: 0 0 0 3px rgba($primary-green, 0.1);
+      }
+
+      &.is-invalid {
+        border-color: #ef4444;
+
+        &:focus {
+          box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+      }
+    }
+
+    .currency-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $text-light;
+      pointer-events: none;
+    }
+
+    // Adjust padding when currency suffix is present
+    input[type="number"] {
+      padding-right: 3rem;
+    }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+    }
+
+    // override select without icon
+    select.role-select {
+      padding-left: 1rem;
+    }
+  }
+
+  .error-message {
+    color: #ef4444;
+    font-size: 0.75rem;
+    margin-top: 0.35rem;
+    display: block;
+  }
+
+  .helper-text {
+    font-size: 0.75rem;
+    color: $text-light;
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+  }
+}
+
+.row-splits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.patient-fields {
+  background-color: #fcfcfd;
+  border: 1px dashed $border-color;
+  padding: 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+
+  .margin-top {
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
+}
+
+// Terms Checkbox
+.terms-row {
+  margin: 1.5rem 0;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center; // Align checkbox with text top
+  cursor: pointer;
+  color: #374151;
+  font-weight: 400;
+
+  input {
+    margin-right: 0.5rem;
+    width: 16px;
+    height: 16px;
+    accent-color: $primary-green;
+    cursor: pointer;
+    flex-shrink: 0; // Prevent checkbox from shrinking
+  }
+
+  span {
+    line-height: 1.4;
+
+    a {
+      color: $primary-green;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Submit Button
+.submit-btn {
+  width: 100%;
+  background-color: $primary-green;
+  color: white;
+  padding: 0.875rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+// Footer
+.footer-text {
+  font-size: 0.95rem;
+  color: $text-light;
+  margin-top: 1.5rem;
+
+  .login-link {
+    color: $primary-green;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Medical History Section
+.medical-history-container {
+  border-top: 1px dashed $border-color;
+  padding-top: 1rem;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin: 0;
+    }
+
+    .add-history-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: rgba($primary-green, 0.1);
+      color: $primary-green;
+      border: 1px solid rgba($primary-green, 0.2);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: $primary-green;
+        color: white;
+      }
+
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+
+  .medical-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .history-card {
+    background-color: white;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    padding: 12px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    .history-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f3f4f6;
+
+      .entry-number {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #9ca3af;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .remove-entry-btn {
+        background: none;
+        border: none;
+        color: #9ca3af;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 6px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &:hover {
+          color: #ef4444;
+          background-color: #fee2e2;
+        }
+
+        svg {
+          width: 14px;
+          height: 14px;
+        }
+      }
+    }
+
+    .history-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+
+      .no-margin {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .empty-history {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #f9fafb;
+    border-radius: 10px;
+    border: 1px dashed #d1d5db;
+    color: #9ca3af;
+    font-size: 0.85rem;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .profile-image-upload {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: #f9fafb;
+    border: 2px dashed $border-color;
+    border-radius: 12px;
+
+    .image-preview {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      max-width: 44px;
+      max-height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid $primary-green;
+
+      img {
+        display: block;
+        width: 44px;
+        height: 44px;
+        max-width: 44px;
+        max-height: 44px;
+        object-fit: cover;
+      }
+    }
+
+    .image-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: $input-bg;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid $border-color;
+
+      svg {
+        width: 22px;
+        height: 22px;
+        color: $text-light;
+      }
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: $primary-green;
+      color: white;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: $primary-hover;
+      }
+
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+}

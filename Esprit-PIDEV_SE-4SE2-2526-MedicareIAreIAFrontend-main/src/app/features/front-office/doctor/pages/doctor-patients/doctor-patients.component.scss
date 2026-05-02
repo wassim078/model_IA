@@ -1,0 +1,279 @@
+$primary-green: #0e7c66;
+$text-dark: #111827;
+$text-light: #6b7280;
+
+.doctor-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f9fafb;
+}
+
+.main-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-area {
+    flex: 1;
+    padding: 2.5rem;
+    background-color: #f9fafb;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+    h1, h2 { font-size: 1.75rem; font-weight: 700; color: $text-dark; margin: 0; }
+    p { color: $text-light; margin-top: 0.5rem; font-size: 1rem; }
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    
+    .header-tabs {
+        display: flex;
+        background: #f1f5f9;
+        padding: 6px;
+        border-radius: 16px;
+        gap: 4px;
+        
+        button {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            color: #64748b;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            
+            i { font-size: 14px; }
+            
+            &:hover:not(.active) {
+                color: #0e7c66;
+                background: rgba(14, 124, 102, 0.05);
+            }
+            
+            &.active {
+                background: white;
+                color: #0e7c66;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            }
+        }
+    }
+}
+
+.patients-schedule-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+
+    .card-header {
+        padding: 1.5rem 2rem;
+        background: #fcfdfd;
+        border-bottom: 2px solid #f3f4f6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h3 { margin: 0; font-size: 1.1rem; font-weight: 700; color: #1a3353; }
+        .refresh-info { font-size: 0.8rem; color: #10b981; font-weight: 600; font-style: italic; }
+    }
+}
+
+.schedule-list {
+    padding: 1rem 2rem;
+
+    .loader-container, .no-data {
+        padding: 4rem 2rem;
+        text-align: center;
+        color: $text-light;
+        .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.2; }
+    }
+
+    .appointment-row {
+        display: grid;
+        grid-template-columns: 120px 2fr 1fr 1fr;
+        align-items: center;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid #f3f4f6;
+        transition: 0.2s;
+
+        &:last-child { border-bottom: none; }
+        &:hover { background: #fafbfc; }
+
+        .time-block {
+            padding-right: 1.5rem;
+            border-right: 2px solid #f3f4f6;
+            .start { display: block; font-size: 1.1rem; font-weight: 700; color: $text-dark; }
+            .end { font-size: 0.85rem; color: $text-light; }
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 0 1.5rem;
+
+            .avatar-circle {
+                width: 44px; height: 44px; border-radius: 12px; background: #e0f2fe; color: #0369a1;
+                display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;
+            }
+
+            .name-meta {
+                h4 { margin: 0; font-size: 1rem; color: $text-dark; }
+                .mode-tag {
+                    font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; text-transform: uppercase;
+                    &.online { background: #e0f2fe; color: #0369a1; }
+                    &.in_person { background: #fef3c7; color: #92400e; }
+                }
+            }
+        }
+
+        .status-col {
+            padding: 0 1rem;
+            .status-pill {
+                padding: 4px 12px; border-radius: 100px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+                background: #eee; color: #666;
+                &.confirmed { background: #dcfce7; color: #166534; }
+                &.live { background: #ecfdf5; color: #047857; animation: blink 1.5s infinite; }
+                &.booked { background: #fff7ed; color: #9a3412; }
+            }
+        }
+
+        .actions-col {
+            display: flex; justify-content: flex-end; align-items: center; gap: 0.75rem;
+            .btn-action {
+                padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; border: none; transition: 0.2s;
+                &.confirm { background: #16a34a; color: #fff; &:hover { background: #15803d; } }
+                &.start { background: #2563eb; color: #fff; &:hover { background: #1d4ed8; } }
+                &.live { background: #10b981; color: #fff; &:hover { background: #059669; } }
+            }
+            .notes-preview { font-size: 1.2rem; cursor: help; opacity: 0.6; }
+        }
+    }
+}
+
+.patients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.patient-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+
+    .patient-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+
+        .patient-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #0e7c66;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .patient-info {
+            h3 {
+                margin: 0 0 0.3rem 0;
+                font-size: 1.2rem;
+                color: #2c3e50;
+            }
+            .blood-type {
+                font-size: 0.85rem;
+                color: #e74c3c;
+                font-weight: 500;
+                background: #fadbd8;
+                padding: 0.2rem 0.6rem;
+                border-radius: 20px;
+            }
+        }
+    }
+
+    .patient-body {
+        margin-bottom: 1.5rem;
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+
+            .label {
+                color: #7f8c8d;
+            }
+            .value {
+                color: #34495e;
+                font-weight: 500;
+            }
+        }
+    }
+
+    .patient-footer {
+        text-align: right;
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #0e7c66;
+            color: #0e7c66;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+
+            &:hover {
+                background: #0e7c66;
+                color: white;
+            }
+        }
+    }
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.loading-state, .error-state, .empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    color: #7f8c8d;
+
+    .btn {
+        margin-top: 1rem;
+    }
+}
+
+.btn-primary {
+    background: #0e7c66;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+}

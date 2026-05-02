@@ -1,0 +1,184 @@
+{
+  "skin_rash": [
+    {
+      "id": "sr_q1",
+      "text": "Where is the rash located?",
+      "options": ["Face", "Chest/back", "Arms/legs", "Diaper area", "All over"],
+      "multi": false
+    },
+    {
+      "id": "sr_q2",
+      "text": "Does the rash have any of these features? (select all)",
+      "options": ["Itching", "Blisters", "Redness spreading", "Oozing", "None"],
+      "multi": true
+    }
+  ],
+  "feeding_issue": [
+    {
+      "id": "fi_q1",
+      "text": "How long has the baby been refusing to eat?",
+      "options": ["Less than 6 hours", "6–12 hours", "More than 12 hours"],
+      "multi": false
+    },
+    {
+      "id": "fi_q2",
+      "text": "Are there any other symptoms? (select all)",
+      "options": ["Vomiting", "Diarrhea", "Fever", "Lethargy", "None"],
+      "multi": true
+    }
+  ],
+  "respiratory_signs": [
+    {
+      "id": "rs_q1",
+      "text": "Is the baby breathing faster than usual?",
+      "options": ["Yes, noticeably faster", "Slightly fast", "Normal", "Not sure"],
+      "multi": false
+    },
+    {
+      "id": "rs_q2",
+      "text": "Does the baby have any of these? (select all)",
+      "options": ["Chest pulling in", "Flaring nostrils", "Grunting", "Blue lips", "None"],
+      "multi": true
+    }
+  ],
+  "fever_related": [
+    {
+      "id": "fr_q1",
+      "text": "What is the baby's temperature?",
+      "options": ["38.0–38.5°C", "38.6–39.0°C", "Above 39.0°C", "Not measured"],
+      "multi": false
+    },
+    {
+      "id": "fr_q2",
+      "text": "How long has the fever lasted?",
+      "options": ["Less than 24h", "1–2 days", "More than 2 days"],
+      "multi": false
+    }
+  ],
+  "abdominal_pain": [
+    {
+      "id": "ap_q1",
+      "text": "How would you describe the pain?",
+      "options": ["Mild and occasional", "Moderate, comes and goes", "Severe, constant crying"],
+      "multi": false
+    },
+    {
+      "id": "ap_q2",
+      "text": "Are there any other signs? (select all)",
+      "options": ["Bloated tummy", "Blood in stool", "Constipation", "Vomiting", "None"],
+      "multi": true
+    }
+  ],
+  "measles_case": [
+    {
+      "id": "mc_q1",
+      "text": "Has the baby had a high fever (above 39°C) for more than 3 days?",
+      "options": ["Yes, fever over 39°C", "Mild fever", "No fever"],
+      "multi": false
+    },
+    {
+      "id": "mc_q2",
+      "text": "Which of these signs are present? (select all)",
+      "options": ["Conjunctivitis / red eyes", "Runny nose", "White spots inside mouth", "Rash behind ears", "Severe cough", "None of these"],
+      "multi": true
+    }
+  ],
+  "reflux_case": [
+    {
+      "id": "ref_q1",
+      "text": "How often does the baby bring up milk after feeds?",
+      "options": ["After every feed", "Several times a day", "Occasionally", "Rarely"],
+      "multi": false
+    },
+    {
+      "id": "ref_q2",
+      "text": "Does the baby show any of these? (select all)",
+      "options": ["Arching back during/after feeds", "Irritability", "Poor weight gain", "Coughing while feeding", "None"],
+      "multi": true
+    }
+  ],
+  "acid_reflux_case": [
+    {
+      "id": "acr_q1",
+      "text": "Does the baby complain of a sour taste in the mouth or heartburn?",
+      "options": ["Yes, frequently", "Sometimes", "No"],
+      "multi": false
+    },
+    {
+      "id": "acr_q2",
+      "text": "Which of these symptoms are present? (select all)",
+      "options": ["Hoarse voice", "Painful swallowing", "Food stuck sensation", "Worsening when lying down", "None"],
+      "multi": true
+    }
+  ],
+  "anal_pain_case": [
+    {
+      "id": "an_q1",
+      "text": "Is there blood on the stool or toilet paper?",
+      "options": ["Yes, bright red", "Yes, dark red", "No blood", "Not sure"],
+      "multi": false
+    },
+    {
+      "id": "an_q2",
+      "text": "How long has the pain lasted?",
+      "options": ["Less than 1 day", "1–2 days", "More than 2 days"],
+      "multi": false
+    }
+  ],
+  "acne_case": [
+    {
+      "id": "acn_q1",
+      "text": "Where are the pimples located?",
+      "options": ["Face only", "Chest and back", "Face and body", "Only few spots"],
+      "multi": false
+    },
+    {
+      "id": "acn_q2",
+      "text": "Are there signs of infection? (select all)",
+      "options": ["Pus‑filled lesions", "Swollen red bumps", "Crusting", "Fever", "None"],
+      "multi": true
+    }
+  ],
+  "anger_case": [
+    {
+      "id": "ang_q1",
+      "text": "How often does the child show angry outbursts?",
+      "options": ["Several times a day", "Once daily", "Few times a week", "Rarely"],
+      "multi": false
+    },
+    {
+      "id": "ang_q2",
+      "text": "Does the child exhibit any of these? (select all)",
+      "options": ["Physical aggression", "Tantrums lasting >30 min", "Self‑harm", "Destroying objects", "None"],
+      "multi": true
+    }
+  ],
+  "uncertain_needs_doctor": [
+    {
+      "id": "unc_q1",
+      "text": "What is the most worrying symptom? (select one)",
+      "options": ["Very sleepy / hard to wake", "Breathing difficulty", "Pale or blue skin", "Seizure", "Other"],
+      "multi": false
+    },
+    {
+      "id": "unc_q2",
+      "text": "Has the baby been acting differently for more than 48 hours?",
+      "options": ["Yes", "No", "Not sure"],
+      "multi": false
+    }
+  ],
+  "normal_observation": [
+    {
+      "id": "norm_q1",
+      "text": "Any specific change in behaviour?",
+      "options": ["More sleepy", "More fussy", "More active", "No change"],
+      "multi": false
+    },
+    {
+      "id": "norm_q2",
+      "text": "Is there any reason for concern according to you?",
+      "options": ["No, everything seems fine", "Mild unease", "Definite concern"],
+      "multi": false
+    }
+  ]
+}

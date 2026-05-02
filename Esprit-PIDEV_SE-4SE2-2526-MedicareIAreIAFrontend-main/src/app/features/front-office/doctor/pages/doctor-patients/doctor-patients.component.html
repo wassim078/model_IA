@@ -1,0 +1,168 @@
+<div class="doctor-wrapper">
+    <!-- Sidebar -->
+    <app-doctor-sidebar [currentView]="'patients'"></app-doctor-sidebar>
+
+    <!-- Main Content -->
+    <div class="main-body">
+        <app-doctor-topbar></app-doctor-topbar>
+
+        <div class="content-area">
+            <div class="page-header">
+                <div>
+                    <h1>Patient Management</h1>
+                    <p>Access your patient base and manage your consultations.</p>
+                </div>
+                <div class="header-tabs">
+                    <button [class.active]="displayMode === 'today'" (click)="setMode('today')">
+                        <i class="fas fa-calendar-day"></i> Today
+                    </button>
+                    <button [class.active]="displayMode === 'all'" (click)="setMode('all')">
+                        <i class="fas fa-users"></i> All Patients
+                    </button>
+                </div>
+            </div>
+
+            <div class="patients-schedule-card">
+                <div class="card-header">
+                    <h3>{{ displayMode === 'today' ? '📅 Today\'s Schedule' : '👥 Patient Database' }}</h3>
+                    <div class="refresh-info">{{ displayMode === 'today' ? todayAppointments.length + ' Appointments' : allPatients.length + ' Unique patients' }}</div>
+                </div>
+
+                <div class="schedule-list detailing">
+                    <div *ngIf="isLoadingAppointments" class="loader-container">
+                        <div class="spinner"></div>
+                        <p>Loading data...</p>
+                    </div>
+
+                    <!-- EMPTY STATES -->
+                    <div *ngIf="!isLoadingAppointments && displayMode === 'today' && todayAppointments.length === 0" class="no-data">
+                        <div class="empty-icon">📅</div>
+                        <p>No appointments for today.</p>
+                    </div>
+                    <div *ngIf="!isLoadingAppointments && displayMode === 'all' && allPatients.length === 0" class="no-data">
+                        <div class="empty-icon">👥</div>
+                        <p>You don't have any registered patients yet.</p>
+                    </div>
+
+                    <!-- MODE: TODAY APPOINTMENTS -->
+                    <div *ngIf="!isLoadingAppointments && displayMode === 'today'">
+                        <div class="appointment-row" *ngFor="let app of todayAppointments">
+                            <div class="time-block">
+                                <span class="start">{{ app.startTime }}</span>
+                                <span class="end">{{ app.endTime }}</span>
+                            </div>
+
+                            <div class="patient-info">
+                                <div class="avatar-circle">
+                                    {{ app.patientName ? app.patientName.charAt(0) : 'P' }}
+                                </div>
+                                <div class="name-meta">
+                                    <h4>{{ app.patientName }}</h4>
+                                    <span class="mode-tag" [class]="(app.mode || '').toLowerCase()">{{ app.mode || 'N/A' }}</span>
+                                </div>
+                            </div>
+
+                            <div class="status-col">
+                                <span class="status-pill" [ngClass]="(app.status || '').toLowerCase()">
+                                    {{ app.status }}
+                                </span>
+                            </div>
+
+                            <div class="actions-col">
+                                <button *ngIf="app.status === 'BOOKED'" class="btn-action confirm" (click)="confirmAppointment(app.id)">Accept</button>
+                                <button *ngIf="app.mode === 'ONLINE' && app.status === 'CONFIRMED'" class="btn-action start" (click)="startConsultation(app)">Start Session</button>
+                                <div *ngIf="app.mode === 'ONLINE' && app.status === 'LIVE'" style="display:flex; gap: 5px;">
+                                    <button class="btn-action live" (click)="openMeeting(app.meetingLink)">Join Live</button>
+                                    <button class="btn-action confirm" style="background:#ef4444;" (click)="completeConsultation(app)">End</button>
+                                </div>
+                                <div class="notes-preview" *ngIf="app.notes" [title]="app.notes">📝</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODE: ALL PATIENTS -->
+                    <div *ngIf="!isLoadingAppointments && displayMode === 'all'">
+                        <div class="appointment-row" *ngFor="let p of allPatients">
+                            <div class="patient-info" style="flex: 1;">
+                                <div class="avatar-circle" style="background: #e0f2fe; color: #0369a1;">
+                                    {{ p.name ? p.name.charAt(0) : 'P' }}
+                                </div>
+                                <div class="name-meta">
+                                    <h4>{{ p.name }}</h4>
+                                    <span class="sub-text">Registered via Medicare • <strong>{{ p.totalAppointments }}</strong> Appointments</span>
+                                </div>
+                            </div>
+
+                            <div class="meta-col" style="flex: 1; text-align: right; padding-right: 20px;">
+                                <div class="date-label">Last visit</div>
+                                <div class="date-val">{{ p.lastAppointmentDate | date:'mediumDate' }}</div>
+                            </div>
+
+                            <div class="status-col">
+                                <span class="status-pill" [ngClass]="(p.lastAppointmentStatus || '').toLowerCase()">
+                                    {{ p.lastAppointmentStatus }}
+                                </span>
+                            </div>
+
+                            <div class="actions-col">
+                                <button class="btn-action-mini" title="View history"><i class="fas fa-history"></i></button>
+                                <button class="btn-action-mini" title="Contact patient"><i class="fas fa-envelope"></i></button>
+                            </div>
+                        </div>
+
+
+            <div *ngIf="loading" class="loading-state">
+                <p>Loading patients...</p>
+            </div>
+
+            <div *ngIf="error" class="error-state">
+                <p>{{ error }}</p>
+                <button (click)="fetchPatients()" class="btn btn-primary">Retry</button>
+            </div>
+
+            <div *ngIf="!loading && !error && patients.length === 0" class="empty-state">
+                <p>No patients found. It seems you don't have any appointments scheduled.</p>
+            </div>
+
+            <div *ngIf="!loading && !error && patients.length > 0" class="patients-grid">
+                <div class="patient-card" *ngFor="let patient of patients">
+                    <div class="patient-header">
+                        <div class="patient-avatar" style="overflow: hidden; display: flex; align-items: center; justify-content: center; background: #0e7c66; color: white;">
+                             <img [src]="patient.photo" *ngIf="patient.photo" style="width: 100%; height: 100%; object-fit: cover;">
+                             <span *ngIf="!patient.photo">{{ patient.fullName ? patient.fullName.charAt(0).toUpperCase() : 'U' }}</span>
+                        </div>
+                        <div class="patient-info">
+                            <h3>{{ patient.fullName }}</h3>
+                            <span class="blood-type">Blood Type: {{ patient.bloodType || 'N/A' }}</span>
+                        </div>
+                    </div>
+                    <div class="patient-body">
+                        <div class="info-row">
+                            <span class="label">Gender:</span>
+                            <span class="value">{{ patient.gender || 'N/A' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Date of Birth:</span>
+                            <span class="value">{{ patient.birthDate | date:'mediumDate' || 'N/A' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Email:</span>
+                            <span class="value">{{ patient.email || 'N/A' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Phone:</span>
+                            <span class="value">{{ patient.phone || 'N/A' }}</span>
+                        </div>
+                    </div>
+                    <div class="patient-footer">
+                        <button class="btn btn-outline" *ngIf="patient.hasMedicalRecord === true" [routerLink]="['/front/doctor/patient', patient.id, 'record']">View Record</button>
+                        <button class="btn btn-primary" *ngIf="patient.hasMedicalRecord === false" (click)="createMedicalRecord(patient.id)" [disabled]="creatingRecordForId === patient.id" style="background: #0e7c66; color: white; padding: 8px 16px; border: none; border-radius: 8px; font-weight: 500; cursor: pointer;">
+                            {{ creatingRecordForId === patient.id ? 'Creating...' : 'Create Medical Record' }}
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

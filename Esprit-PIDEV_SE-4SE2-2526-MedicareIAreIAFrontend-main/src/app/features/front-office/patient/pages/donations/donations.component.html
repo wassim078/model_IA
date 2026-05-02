@@ -1,0 +1,444 @@
+<div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <app-sidebar></app-sidebar>
+
+    <!-- Main Body -->
+    <div class="main-body">
+        <!-- Topbar -->
+        <app-topbar></app-topbar>
+
+        <!-- Page Content Area -->
+        <div class="content-area">
+            <main class="page">
+
+                <!-- HERO -->
+                <div class="page-hero">
+                    <div class="hero-label">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <path
+                                d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+                        </svg>
+                        My Donations
+                    </div>
+                    <h1 class="hero-title">Donations</h1>
+                    <p class="hero-sub">Manage and track all your contributions to the community.</p>
+                    <div class="hero-stats">
+                        <div class="stat-pill">
+                            <div class="stat-val" id="totalCount">{{ donations.length }}</div>
+                            <div class="stat-lbl">Total Donations</div>
+                        </div>
+                    </div>
+                    <div
+                        style="position: absolute; right: 44px; top: 50%; transform: translateY(-50%); display: flex; gap: 1rem; z-index: 2;">
+                        <button type="button" class="add-btn req-btn" (click)="openRequestModal()">
+                            <span class="plus">✋</span> Request Aid
+                        </button>
+                        <button type="button" class="add-btn" (click)="openModal()">
+                            <span class="plus">+</span> New Donation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROFESSIONAL FILTERS -->
+                <div class="filter-row">
+                    <button class="filter-pill" [class.active]="currentFilter === 'all'" (click)="setFilter('all')">All</button>
+                    <button class="filter-pill" [class.active]="currentFilter === 'money'" (click)="setFilter('money')">Money</button>
+                    <button class="filter-pill" [class.active]="currentFilter === 'materiel'" (click)="setFilter('materiel')">Material</button>
+                    <button class="filter-pill" [class.active]="currentFilter === 'available'" (click)="setFilter('available')">Upcoming</button>
+                    <button class="filter-pill" [class.active]="currentFilter === 'assigned'" (click)="setFilter('assigned')">Assigned</button>
+                    <div class="filter-right">
+                        <button class="sort-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18M7 12h10M11 18h2" />
+                            </svg>
+                            Filter
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROFESSIONAL CARDS GRID -->
+                <div class="cards-grid">
+                    <div class="don-card" *ngFor="let d of filteredDonations()">
+                        
+                        <div class="card-body">
+                            <div class="card-top">
+                                <div class="donor-info">
+                                    <ng-container *ngIf="d.donorProfileImage; else noDonorImg">
+                                        <img [src]="d.donorProfileImage" class="donor-avatar" style="object-fit: cover; border: none; padding: 0;">
+                                    </ng-container>
+                                    <ng-template #noDonorImg>
+                                        <div class="donor-avatar" [ngClass]="d.type === DonationType.MONEY ? 'avatar-money' : 'avatar-materiel'">
+                                            {{ getInitials(d.donorName) }}
+                                        </div>
+                                    </ng-template>
+                                    <div>
+                                        <div class="donor-name">{{ d.donorName }}</div>
+                                        <div class="donor-date">{{ d.createdAt ? (d.createdAt | date:'mediumDate') : 'Fri, Mar 27, 2026' }}</div>
+                                    </div>
+                                </div>
+                                <span class="status-badge" [ngClass]="d.status === DonationStatus.AVAILABLE ? 'status-green' : 'status-gray'">
+                                    {{ d.status === DonationStatus.AVAILABLE ? 'Confirmed' : 'Assigned' }}
+                                </span>
+                            </div>
+                            
+                            <div class="type-chip" [ngClass]="d.type === DonationType.MONEY ? 'type-money' : 'type-materiel'">
+                                {{ d.type === DonationType.MONEY ? '💵 Financial Donation' : '📦 Material Donation' }}
+                            </div>
+
+                            <div class="card-img-wrap" *ngIf="d.type === DonationType.MATERIEL">
+                                <ng-container *ngIf="d.imageData; else noImg">
+                                    <img [src]="getImageUrl(d)" alt="">
+                                </ng-container>
+                                <ng-template #noImg>
+                                    <div class="no-img-placeholder">
+                                        <svg viewBox="0 0 24 24" fill="none" class="empty-pic-svg">
+                                            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" />
+                                            <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" />
+                                            <polyline points="21 15 16 10 5 21" stroke="currentColor" stroke-width="1.5" />
+                                        </svg>
+                                        <span>No image</span>
+                                    </div>
+                                </ng-template>
+                            </div>
+
+                            <ng-container *ngIf="d.type === DonationType.MONEY">
+                                <div class="card-amount"><span>{{ d.amount }}</span> TND</div>
+                            </ng-container>
+                            <ng-container *ngIf="d.type === DonationType.MATERIEL">
+                                <div class="card-category">{{ d.categorie || '—' }}</div>
+                                <div class="card-qty">Quantity: <strong>{{ d.quantite || 1 }}</strong></div>
+                            </ng-container>
+                        </div>
+
+                        <div class="card-footer" *ngIf="d.creatorId === currentPatientId">
+                            <button class="sc-btn sc-btn-delete" (click)="deleteDonation(d.id)">Cancel</button>
+                            <button class="sc-btn sc-btn-edit" (click)="openModal(d)">View Details ↗</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMPTY STATE (DONATIONS) -->
+                <div class="empty-state" *ngIf="filteredDonations().length === 0">
+                    <div class="empty-icon">💝</div>
+                    <div class="empty-title">No donations found</div>
+                    <div class="empty-sub">Try changing the filters or add a new donation.</div>
+                </div>
+
+                <!-- MY REQUESTS SECTION -->
+                <div style="margin-top: 3.5rem; border-top: 1.5px solid var(--border); padding-top: 2.5rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <div>
+                            <h2
+                                style="font-size: 1.4rem; font-weight: 800; color: var(--text-1); margin-bottom: 0.3rem;">
+                                My Aid Requests</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-2);">Track the status of your submitted
+                                requests.</p>
+                        </div>
+                        <div class="stat-lbl"
+                            style="background: white; padding: 0.5rem 1rem; border-radius: var(--r-sm); border: 1.5px solid var(--border); font-weight: 700;">
+                            Total: {{ myAidRequests.length || 0 }}
+                        </div>
+                    </div>
+
+                    <div class="cards-grid">
+                        <div class="don-card" *ngFor="let req of myAidRequests">
+                            <!-- Header / Decor -->
+                            <div class="card-accent"
+                                style="background: linear-gradient(135deg, var(--teal), var(--indigo));"></div>
+
+                            <div class="card-body">
+                                <div class="card-top">
+                                    <div class="donor-info">
+                                        <div class="donor-avatar" style="background: var(--bg); color: var(--teal);">
+                                            REQ
+                                        </div>
+                                        <div>
+                                            <div class="donor-name">Request #{{ req.id }}</div>
+                                            <div class="cs">{{ req.createdAt || 'Recent' }}</div>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge"
+                                        [ngClass]="{'status-assigned': req.status === AidRequestStatus.REJECTED || req.status === AidRequestStatus.APPROVED}"
+                                        style="background: white; border: 1px solid var(--border); color: var(--text-1);">
+                                        {{ req.status }}
+                                    </span>
+                                </div>
+
+                                <div
+                                    style="margin-top: 1.2rem; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-2); line-height: 1.5;">
+                                    <strong>Details:</strong><br />
+                                    {{ req.description }}
+                                </div>
+
+                                <div *ngIf="req.supportingDocument" style="margin-top: 0.8rem;">
+                                    <a href="javascript:void(0)" (click)="downloadOrViewDoc(req.supportingDocument)"
+                                        style="font-size: 0.75rem; color: var(--indigo); text-decoration: none; font-weight: 700; background: rgba(79, 70, 229, 0.08); padding: 0.3rem 0.6rem; border-radius: 4px;">
+                                        🔗 Download Included Document
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="card-footer" *ngIf="req.status === AidRequestStatus.PENDING">
+                                <button class="sc-btn sc-btn-delete" (click)="deleteAidRequest(req.id)">
+                                    Cancel
+                                </button>
+                                <button class="sc-btn sc-btn-edit" (click)="openEditRequestModal(req)">
+                                    Edit ✏️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EMPTY STATE (REQUESTS) -->
+                    <div class="empty-state" *ngIf="myAidRequests.length === 0"
+                        style="margin-top: 1rem; padding: 2rem; background: var(--surface);">
+                        <div class="empty-icon">🤝</div>
+                        <div class="empty-title">No active requests</div>
+                        <div class="empty-sub">If you need material or financial assistance, feel free to submit a
+                            request above.</div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+</div>
+
+<!-- DONATION MODAL -->
+<div class="modal-overlay" [class.open]="isModalOpen" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-top">
+            <div style="display:flex;align-items:center;gap:14px">
+                <div class="modal-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="modal-title">{{ editingDonationId ? 'Edit Donation' : 'New Donation' }}</div>
+                    <div class="modal-sub">Fill in the details below</div>
+                </div>
+            </div>
+            <button class="modal-close" (click)="closeModal()">×</button>
+        </div>
+
+        <form (ngSubmit)="saveDonation()">
+            <div class="modal-body">
+                <div *ngIf="error" class="form-error" style="background:#fef2f2; color:#991b1b; padding:10px; border-radius:6px; margin-bottom:15px; font-size:0.85rem; border:1px solid #f87171;">
+                  {{ error }}
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Donor Name</label>
+                    <input class="form-input" type="text" [(ngModel)]="currentDonation.donorName" name="donorName"
+                        required placeholder="Your full name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Donation Type</label>
+                    <div class="type-toggle">
+                        <div class="type-option" [class.selected]="currentDonation.type === DonationType.MONEY"
+                            (click)="currentDonation.type = DonationType.MONEY">
+                            <div class="type-opt-icon">💵</div>
+                            <div class="type-opt-name">Money</div>
+                        </div>
+                        <div class="type-option" [class.selected]="currentDonation.type === DonationType.MATERIEL"
+                            (click)="currentDonation.type = DonationType.MATERIEL">
+                            <div class="type-opt-icon">📦</div>
+                            <div class="type-opt-name">Material</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" [(ngModel)]="currentDonation.status" name="status" required>
+                        <option [value]="DonationStatus.AVAILABLE">Available</option>
+                        <option [value]="DonationStatus.ASSIGNED">Assigned</option>
+                    </select>
+                </div>
+
+                <!-- MONEY FIELDS -->
+                <ng-container *ngIf="currentDonation.type === DonationType.MONEY">
+                    <div class="form-group">
+                        <label class="form-label">Amount (TND)</label>
+                        <input class="form-input" type="number" [(ngModel)]="currentDonation.amount" name="amount"
+                            required placeholder="e.g. 250" min="1">
+                    </div>
+                </ng-container>
+
+                <!-- MATERIAL FIELDS -->
+                <ng-container *ngIf="currentDonation.type === DonationType.MATERIEL">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <input class="form-input" type="text" [(ngModel)]="currentDonation.categorie"
+                                name="categorie" required placeholder="e.g. Medical Supplies">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quantity</label>
+                            <input class="form-input" type="number" [(ngModel)]="currentDonation.quantite"
+                                name="quantite" required placeholder="1" min="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" [(ngModel)]="currentDonation.description" name="description"
+                            rows="3" placeholder="Describe the materials in detail…"></textarea>
+                    </div>
+
+                    <!-- IMAGE SECTION: Upload or Camera -->
+                    <div class="form-group">
+                        <label class="form-label">📸 Donation Photo (Optional)</label>
+
+                        <!-- Source tabs -->
+                        <div class="img-source-tabs">
+                            <button type="button" class="img-tab" [class.active]="imageMode === 'upload'" (click)="setImageMode('upload')">📁 Upload</button>
+                            <button type="button" class="img-tab" [class.active]="imageMode === 'camera'" (click)="setImageMode('camera')">📷 Camera</button>
+                        </div>
+
+                        <!-- Upload mode -->
+                        <ng-container *ngIf="imageMode === 'upload'">
+                            <label class="file-upload" for="f-img">
+                                <input type="file" id="f-img" accept="image/*" (change)="onFileSelected($event)">
+                                <div class="file-upload-icon">🖼️</div>
+                                <div class="file-upload-text"><b>Click to upload</b> or drag and drop an image</div>
+                            </label>
+                        </ng-container>
+
+                        <!-- Camera mode -->
+                        <ng-container *ngIf="imageMode === 'camera'">
+                            <div class="camera-wrap">
+                                <video #cameraVideo autoplay playsinline class="camera-preview" [class.hidden]="photoTaken"></video>
+                                <canvas #cameraCanvas class="camera-canvas" [class.hidden]="!photoTaken"></canvas>
+                                <div class="camera-controls">
+                                    <button type="button" class="cam-btn" (click)="startCamera()" *ngIf="!cameraStream">▶ Start</button>
+                                    <button type="button" class="cam-btn cam-capture" (click)="capturePhoto()" *ngIf="cameraStream && !photoTaken">📸 Capture</button>
+                                    <button type="button" class="cam-btn cam-retry" (click)="retakePhoto()" *ngIf="photoTaken">🔄 Retake</button>
+                                    <button type="button" class="cam-btn cam-stop" (click)="stopCamera()" *ngIf="cameraStream">✖ Stop</button>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                        <!-- Preview -->
+                        <div class="img-preview" *ngIf="currentDonation.imageData">
+                            <img [src]="getImageUrl(currentDonation)" alt="">
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+                <button type="submit" class="btn-save">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 13l4 4L19 7" />
+                    </svg>
+                    Save Donation
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- AID REQUEST MODAL -->
+<div class="modal-overlay" [class.open]="isRequestModalOpen" (click)="closeRequestModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+        <div class="modal-top">
+            <div style="display:flex;align-items:center;gap:14px">
+                <div class="modal-icon" style="background-color: var(--teal-light);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="modal-title">{{ editingRequestId ? 'Edit Request' : 'Request Aid or Resources' }}</div>
+                    <div class="modal-sub">{{ editingRequestId ? 'Update the information below.' : 'Describe what you need so we can assist.' }}</div>
+                </div>
+            </div>
+            <button class="modal-close" (click)="closeRequestModal()">×</button>
+        </div>
+
+        <form (ngSubmit)="submitAidRequest()">
+            <div class="modal-body">
+
+                <!-- Global backend error -->
+                <div *ngIf="reqError" class="req-error-global">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    <span>{{ reqError }}</span>
+                </div>
+
+                <!-- Description field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        What do you need? <span class="req-required">*</span>
+                    </label>
+                    <textarea
+                        class="form-textarea"
+                        [class.req-input-error]="reqFieldErrors.description"
+                        [(ngModel)]="requestDescription"
+                        name="reqDesc"
+                        rows="5"
+                        maxlength="500"
+                        placeholder="Describe precisely what you need (e.g., wheelchair, financial aid for medications...)">
+                    </textarea>
+
+                    <!-- Character counter -->
+                    <div class="req-char-counter"
+                        [class.req-char-warn]="requestDescription.length < 10 && requestDescription.length > 0"
+                        [class.req-char-ok]="requestDescription.length >= 10 && requestDescription.length <= 500">
+                        <span>{{ requestDescription.length }} / 500 characters</span>
+                        <span *ngIf="requestDescription.length < 10 && requestDescription.length > 0">
+                            (minimum 10)
+                        </span>
+                    </div>
+
+                    <!-- Field error -->
+                    <div class="req-field-error" *ngIf="reqFieldErrors.description">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                        </svg>
+                        {{ reqFieldErrors.description }}
+                    </div>
+                </div>
+
+                <!-- Document field -->
+                <div class="form-group">
+                    <label class="form-label">
+                        Supporting Document <span class="req-optional">(optional — PDF or Image)</span>
+                    </label>
+                    <label class="file-upload" for="f-doc">
+                        <input type="file" id="f-doc" accept="application/pdf,image/*" (change)="onRequestFileSelected($event)">
+                        <div class="file-upload-icon">📄</div>
+                        <div class="file-upload-text"><b>Click to add</b> or drag and drop a file</div>
+                    </label>
+                    <div *ngIf="requestDoc" class="req-doc-success">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Document attached successfully!
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" (click)="closeRequestModal()">Cancel</button>
+                <button type="submit" class="btn-save"
+                    style="background: linear-gradient(135deg, var(--teal), var(--teal-light));"
+                    [disabled]="!requestDescription || requestDescription.trim().length < 10 || requestDescription.trim().length > 500">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 13l4 4L19 7" />
+                    </svg>
+                    {{ editingRequestId ? 'Save' : 'Send Request' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

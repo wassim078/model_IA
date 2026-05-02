@@ -1,0 +1,171 @@
+{
+  "skin_rash": {
+    "sr_q1": {
+      "options": {
+        "Face": { "add_recommendation": { "title": "Gentle face care", "detail": "Use mild soap and avoid touching.", "level": "normal" } },
+        "Diaper area": { "add_red_flag": "Rash in diaper area – consider diaper cream and frequent changes.", "add_recommendation": { "title": "Diaper rash care", "detail": "Change diapers frequently, apply barrier cream.", "level": "watch" } },
+        "All over": { "add_recommendation": { "title": "Widespread rash", "detail": "Monitor for fever and dehydration. See doctor if spreading.", "level": "watch" } }
+      }
+    },
+    "sr_q2": {
+      "options": {
+        "Blisters": { "add_red_flag": "Blisters may indicate infection or allergic reaction." },
+        "Oozing": { "add_recommendation": { "title": "Infection possible", "detail": "Oozing rash needs medical evaluation.", "level": "urgent" } },
+        "Redness spreading": { "add_red_flag": "Spreading redness – could be cellulitis." }
+      }
+    }
+  },
+  "feeding_issue": {
+    "fi_q1": {
+      "options": {
+        "More than 12 hours": { "add_red_flag": "No feeding for >12 hours – risk of dehydration.", "add_recommendation": { "title": "Seek immediate care", "detail": "Baby has not eaten for over 12 hours. Urgent evaluation needed.", "level": "urgent" } }
+      }
+    },
+    "fi_q2": {
+      "options": {
+        "Vomiting": { "add_recommendation": { "title": "Hydration crucial", "detail": "Offer small sips of oral rehydration solution every 10 minutes.", "level": "watch" } },
+        "Lethargy": { "add_red_flag": "Lethargic baby – immediate medical check required." }
+      }
+    }
+  },
+  "respiratory_signs": {
+    "rs_q1": {
+      "options": {
+        "Yes, noticeably faster": { "add_red_flag": "Fast breathing – monitor closely." },
+        "Very fast (>80/min)": { "add_red_flag": "Very fast breathing – seek medical advice." }
+      }
+    },
+    "rs_q2": {
+      "options": {
+        "Chest pulling in": { "add_red_flag": "Chest retractions – emergency sign.", "add_recommendation": { "title": "Go to ER", "detail": "Chest pulling in indicates breathing difficulty. Seek emergency care.", "level": "urgent" } },
+        "Blue lips": { "add_red_flag": "Blue lips – severe oxygen shortage. Call emergency.", "add_recommendation": { "title": "Emergency", "detail": "Blue lips or face require immediate 911/112.", "level": "urgent" } }
+      }
+    }
+  },
+  "fever_related": {
+    "fr_q1": {
+      "options": {
+        "Above 39.0°C": { "add_red_flag": "High fever above 39°C – monitor closely.", "add_recommendation": { "title": "High fever", "detail": "Use age‑appropriate paracetamol and keep baby well hydrated. If persists, contact doctor.", "level": "watch" } }
+      }
+    },
+    "fr_q2": {
+      "options": {
+        "More than 2 days": { "add_red_flag": "Fever lasting >2 days – needs medical evaluation." }
+      }
+    }
+  },
+  "abdominal_pain": {
+    "ap_q1": {
+      "options": {
+        "Severe, constant crying": { "add_red_flag": "Severe pain – seek medical attention.", "add_recommendation": { "title": "Urgent", "detail": "Persistent severe pain requires immediate evaluation.", "level": "urgent" } }
+      }
+    },
+    "ap_q2": {
+      "options": {
+        "Blood in stool": { "add_red_flag": "Blood in stool – potential intussusception or infection.", "add_recommendation": { "title": "Urgent", "detail": "Blood in stool requires immediate pediatric review.", "level": "urgent" } },
+        "Bloated tummy": { "add_red_flag": "Swollen belly – possible obstruction." }
+      }
+    }
+  },
+  "measles_case": {
+    "mc_q1": {
+      "options": {
+        "Yes, fever over 39°C": { "add_red_flag": "High fever with rash – possible measles." }
+      }
+    },
+    "mc_q2": {
+      "options": {
+        "White spots inside mouth": { "add_red_flag": "Koplik spots – characteristic of measles.", "add_recommendation": { "title": "Isolate and consult", "detail": "Measles is highly contagious. Isolate child and contact doctor immediately.", "level": "urgent" } },
+        "Rash behind ears": { "add_recommendation": { "title": "Monitor rash", "detail": "Measles rash typically starts behind ears. Seek medical advice.", "level": "watch" } }
+      }
+    }
+  },
+  "reflux_case": {
+    "ref_q1": {
+      "options": {
+        "After every feed": { "add_recommendation": { "title": "Frequent reflux", "detail": "Keep baby upright for 30 min after feeds. Burp frequently.", "level": "watch" } }
+      }
+    },
+    "ref_q2": {
+      "options": {
+        "Poor weight gain": { "add_red_flag": "Poor weight gain –可能需要 medical intervention.", "add_recommendation": { "title": "Pediatric referral", "detail": "Reflux affecting weight gain needs doctor evaluation.", "level": "urgent" } }
+      }
+    }
+  },
+  "acid_reflux_case": {
+    "acr_q1": {
+      "options": {
+        "Yes, frequently": { "add_recommendation": { "title": "Acid reflux management", "detail": "Avoid lying down after meals. Consult doctor for possible medication.", "level": "watch" } }
+      }
+    },
+    "acr_q2": {
+      "options": {
+        "Painful swallowing": { "add_red_flag": "Painful swallowing – possible esophagitis.", "add_recommendation": { "title": "Medical review", "detail": "Persistent painful swallowing requires evaluation.", "level": "urgent" } }
+      }
+    }
+  },
+  "anal_pain_case": {
+    "an_q1": {
+      "options": {
+        "Yes, bright red": { "add_recommendation": { "title": "Possible anal fissure", "detail": "Increase fluids and fiber. If bleeding continues, see doctor.", "level": "watch" } },
+        "Yes, dark red": { "add_red_flag": "Dark red blood – potentially serious. Seek medical care.", "add_recommendation": { "title": "Urgent", "detail": "Dark red blood may indicate internal issue. Consult pediatrician.", "level": "urgent" } }
+      }
+    },
+    "an_q2": {
+      "options": {
+        "More than 2 days": { "add_red_flag": "Prolonged anal pain – needs evaluation." }
+      }
+    }
+  },
+  "acne_case": {
+    "acn_q1": {
+      "options": {
+        "Face and body": { "add_recommendation": { "title": "Widespread acne", "detail": "Keep skin clean and dry. Avoid oily creams. Usually resolves on its own.", "level": "normal" } }
+      }
+    },
+    "acn_q2": {
+      "options": {
+        "Pus‑filled lesions": { "add_red_flag": "Possible infection. Monitor for spreading redness.", "add_recommendation": { "title": "Check infection", "detail": "If lesions are oozing or painful, consult doctor.", "level": "watch" } }
+      }
+    }
+  },
+  "anger_case": {
+    "ang_q1": {
+      "options": {
+        "Several times a day": { "add_recommendation": { "title": "Frequent tantrums", "detail": "Consider underlying causes like pain, hunger, or overstimulation. Discuss with pediatrician.", "level": "watch" } }
+      }
+    },
+    "ang_q2": {
+      "options": {
+        "Self‑harm": { "add_red_flag": "Self‑harm requires immediate mental health intervention.", "add_recommendation": { "title": "Emergency", "detail": "Seek emergency psychiatric care.", "level": "urgent" } },
+        "Physical aggression": { "add_recommendation": { "title": "Behavioral support", "detail": "Consider child psychology evaluation.", "level": "watch" } }
+      }
+    }
+  },
+  "uncertain_needs_doctor": {
+    "unc_q1": {
+      "options": {
+        "Breathing difficulty": { "add_red_flag": "Breathing difficulty – emergency.", "add_recommendation": { "title": "Seek urgent care", "detail": "Any breathing trouble needs immediate medical attention.", "level": "urgent" } },
+        "Very sleepy / hard to wake": { "add_red_flag": "Lethargy – possible serious illness.", "add_recommendation": { "title": "Emergency", "detail": "Difficulty waking is a red flag. Go to hospital.", "level": "urgent" } },
+        "Pale or blue skin": { "add_red_flag": "Pale/blue skin – circulatory or respiratory emergency." }
+      }
+    },
+    "unc_q2": {
+      "options": {
+        "Yes": { "add_red_flag": "Symptoms persisting >48 hours – medical evaluation recommended." }
+      }
+    }
+  },
+  "normal_observation": {
+    "norm_q1": {
+      "options": {
+        "More sleepy": { "add_recommendation": { "title": "Monitor sleep", "detail": "Increased sleep can be normal, but watch for other symptoms.", "level": "normal" } }
+      }
+    },
+    "norm_q2": {
+      "options": {
+        "Definite concern": { "add_recommendation": { "title": "Parental concern", "detail": "Trust your instincts. Consult doctor if worried.", "level": "watch" } }
+      }
+    }
+  }
+}
